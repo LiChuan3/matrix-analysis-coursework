@@ -183,9 +183,9 @@ python check_results.py    # 只核对 results/ 中已有的结果
 | 程序 | 48 核服务器 | 说明 |
 |---|---|---|
 | `q1_platform.py` | 7 秒 | |
-| `q2_cdma.py` | 30 至 45 秒 | 与进程数大致成反比，4 核计算机需几分钟 |
+| `q2_cdma.py` | 30 至 45 秒 | 与进程数大致成反比，3 至 4 核的机器约需 6 至 7 分钟 |
 | `q3_channel.py` | 17 秒 | |
-| `q4_eigenface.py` | 1 至 2 分钟 | 不含首次下载人脸库的时间 |
+| `q4_eigenface.py` | 1 至 2 分钟 | 3 至 4 核的机器约需 2 至 9 分钟；不含首次下载人脸库的时间 |
 
 ### 已检验的环境
 
@@ -193,10 +193,10 @@ python check_results.py    # 只核对 results/ 中已有的结果
 
 | 系统 | Python | 依赖版本 |
 |---|---|---|
-| Ubuntu | 3.13 | 最新版本 |
-| Windows Server | 3.12 | 最新版本 |
-| macOS | 3.12 | 最新版本 |
-| Ubuntu | 3.10 | NumPy 1.26.0、SciPy 1.12.0、Matplotlib 3.8.0、Pillow 10.0.0 |
+| Ubuntu 26.04 | 3.13 | 最新版本（检验时为 NumPy 2.5.5、SciPy 1.18.1、Matplotlib 3.11.2、Pillow 13.0.0） |
+| Windows Server 2025 | 3.12 | 同上 |
+| macOS 26 | 3.12 | 同上 |
+| Ubuntu 26.04 | 3.10 | NumPy 1.26.0、SciPy 1.12.0、Matplotlib 3.8.0、Pillow 10.0.0 |
 
 运行记录见 [Actions](https://github.com/LiChuan3/matrix-analysis-coursework/actions)。
 
