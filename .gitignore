@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+
+# 人脸库及其裁剪结果：由程序自动下载、生成，不随仓库分发
+data/HeadPoseImageDatabase.*
+data/pointing04_crops.npz
+data/nonface.npz
+
+# 程序会重新生成的矢量图，以及含有人脸照片的插图
+figures/*.pdf
+figures/q4_train.png
+figures/q4_test.png
+figures/q4_results_grid.png
+figures/q4_pipeline.png
+figures/q4_reconstruct.png
