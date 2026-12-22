@@ -2,8 +2,6 @@
 
 《矩阵分析与应用》（INFO6101P.01）矩阵应用作业的全部程序、数值结果和插图。四道题各有一个主程序，只用 CPU，一条命令即可全部运行，并自动与报告中的数值核对。
 
-[![复现检验](https://github.com/LiChuan3/matrix-analysis-coursework/actions/workflows/reproduce.yml/badge.svg)](https://github.com/LiChuan3/matrix-analysis-coursework/actions/workflows/reproduce.yml)
-
 - [快速开始](#快速开始)
 - [主要结果](#主要结果)
 - [详细复现步骤](#详细复现步骤)
@@ -189,7 +187,7 @@ python check_results.py    # 只核对 results/ 中已有的结果
 
 ### 已检验的环境
 
-每次更新程序，GitHub Actions 都会在全新的机器上从头运行一遍，并核对数值：
+程序在下列环境中从头安装依赖并完整运行过，数值核对全部通过：
 
 | 系统 | Python | 依赖版本 |
 |---|---|---|
@@ -197,8 +195,6 @@ python check_results.py    # 只核对 results/ 中已有的结果
 | Windows Server 2025 | 3.12 | 同上 |
 | macOS 26 | 3.12 | 同上 |
 | Ubuntu 26.04 | 3.10 | NumPy 1.26.0、SciPy 1.12.0、Matplotlib 3.8.0、Pillow 10.0.0 |
-
-运行记录见 [Actions](https://github.com/LiChuan3/matrix-analysis-coursework/actions)。
 
 ## 程序与输出文件
 
