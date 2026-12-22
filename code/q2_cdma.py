@@ -194,12 +194,18 @@ def main():
                 add(("e3" + sch, Q, float(e)), S, (P, .2*P, .2*P))
             for P in P_3:
                 add(("e4" + sch, Q, P), S, (P, .2*P, .2*P))
-    nproc = int(sys.argv[1]) if len(sys.argv) > 1 else max(1, (os.cpu_count() or 2)//2)
+    ncpu = os.cpu_count() or 2                            # 默认进程数：8 核以内留一个核，更多核时用一半
+    nproc = int(sys.argv[1]) if len(sys.argv) > 1 else max(1, ncpu - 1 if ncpu <= 8 else ncpu // 2)
     if sys.platform == "win32":
         nproc = min(nproc, 60)                            # Windows 的进程池最多 61 个进程
     jobs.sort(key=lambda j: -j[1].shape[0])
+    print(f"{len(jobs)} 个仿真点，{nproc} 个进程", flush=True)
+    load, done, sim = sum(j[1].shape[0] for j in jobs), 0, {}
     with ProcessPoolExecutor(nproc) as ex:
-        sim = dict(ex.map(simulate, jobs, chunksize=1))
+        for j, (tag, ber) in zip(jobs, ex.map(simulate, jobs, chunksize=1)):
+            sim[tag] = ber; old, done = done, done + j[1].shape[0]
+            if done * 10 // load > old * 10 // load:
+                print(f"  仿真进度 {100*done//load}%，已用 {time.time()-t0:.0f} s", flush=True)
         tags = list(meta)
         th = dict(zip(tags, ex.map(theory, [meta[t][0] for t in tags], [meta[t][1] for t in tags], [S2]*len(tags))))
         rq = [(Q, s, x) for s in "AB" for Q in QS for x in ("SU", "MF", "ZF", "MMSE", "SIC", "PIC")]
